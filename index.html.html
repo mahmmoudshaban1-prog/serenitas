@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serenitas — International Funeral Services</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#faf9f7;color:#1a1a2e;display:flex;min-height:100vh}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:#c8c8d8;border-radius:4px}
+/* SIDEBAR */
+#sidebar{width:250px;background:#1a1a2e;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+.logo-area{padding:22px 20px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.logo-name{font-family:Georgia,serif;font-size:20px;font-weight:600;color:#c9a96e}
+.logo-sub{font-size:9px;color:#8a8aaa;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.nav-sec{padding:16px 20px 5px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#4a4a6a;font-weight:500}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;border-left:2px solid transparent;transition:all .15s}
+.nav-item:hover{background:rgba(255,255,255,.04)}
+.nav-item.active{border-left-color:#c9a96e;background:rgba(201,169,110,.1)}
+.nav-item .ni{font-size:15px;opacity:.7;flex-shrink:0}
+.nav-item.active .ni{opacity:1}
+.nav-label{font-size:13px;color:#c8c8d8;flex:1}
+.nav-item.active .nav-label{color:#e8d4a8;font-weight:500}
+.nav-badge{background:#c9a96e;color:#1a1a2e;font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px}
+.nav-zoho{font-size:9px;color:#4a4a6a;background:rgba(255,255,255,.05);border-radius:3px;padding:1px 4px;font-style:italic}
+.sidebar-footer{margin-top:auto;padding:14px 20px;border-top:1px solid rgba(255,255,255,.06);display:flex;gap:10px;align-items:center}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#a07840,#c9a96e);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#1a1a2e;flex-shrink:0}
+/* MAIN */
+#main{margin-left:250px;flex:1;display:flex;flex-direction:column}
+#topbar{background:#faf9f7;border-bottom:1px solid rgba(0,0,0,.07);padding:13px 30px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50}
+#page-title{font-family:Georgia,serif;font-size:21px;font-weight:500}
+.topbar-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+#content{padding:26px 30px;flex:1}
+/* BUTTONS */
+.btn{padding:8px 18px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:6px;transition:all .15s;font-family:inherit;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-gold{background:#c9a96e;color:#1a1a2e}.btn-gold:hover{background:#a07840}
+.btn-ghost{background:transparent;border:1px solid #c8c8d8;color:#2d2d44}.btn-ghost:hover{background:#f5f3ef}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-blue{background:#4a7fa5;color:#fff}.btn-blue:hover{background:#2d5f85}
+.btn-danger{background:#c06b6b;color:#fff}.btn-danger:hover{background:#a04040}
+/* CARDS */
+.card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:12px;overflow:hidden}
+.card-head{padding:15px 20px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-title{font-family:Georgia,serif;font-size:16px;font-weight:500;color:#1a1a2e}
+.card-sub{font-size:11px;color:#8a8aaa;margin-top:1px}
+/* INPUTS */
+.inp{width:100%;padding:8px 12px;border:1px solid #c8c8d8;border-radius:7px;font-size:13px;font-family:inherit;outline:none;background:#fff;transition:border-color .15s}
+.inp:focus{border-color:#c9a96e}
+select.inp{cursor:pointer}
+.label{font-size:11px;color:#8a8aaa;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px}
+/* PILLS */
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.p-active{background:#edf7ef;color:#3a7a42}.p-prospect{background:#fff8e8;color:#9a6b00}
+.p-sent{background:#f5f3ef;color:#8a8aaa}.p-opened{background:#fff8e8;color:#9a6b00}
+.p-scheduled{background:#e8f0ff;color:#3a5aa8}.p-replied{background:#edf7ef;color:#3a7a42}
+.p-paid{background:#edf7ef;color:#3a7a42}.p-pending{background:#fff8e8;color:#9a6b00}
+.p-overdue{background:#fef0f0;color:#c04040}.p-draft{background:#f0f0f8;color:#6060a0}
+.p-urgent{background:#fef0f0;color:#c04040}.p-aftercare{background:#f0f0f8;color:#6060a0}
+.p-signed{background:#edf7ef;color:#3a7a42}.p-awaiting{background:#e8f0ff;color:#3a5aa8}
+/* FILTER BTNS */
+.fbtn{padding:6px 13px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #c8c8d8;background:transparent;color:#2d2d44;transition:all .15s;font-family:inherit;white-space:nowrap}
+.fbtn:hover{background:#f5f3ef}.fbtn.active{background:#c9a96e;border-color:#c9a96e;color:#1a1a2e}
+.fbtn-sm{padding:4px 10px;font-size:11px}
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.g-prov{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+/* STAT CARD */
+.stat-card{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden;transition:all .2s;cursor:default}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.stat-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.stat-label{font-size:11px;color:#8a8aaa;text-transform:uppercase;letter-spacing:.08em}
+.stat-val{font-family:Georgia,serif;font-size:30px;font-weight:600;color:#1a1a2e;margin-top:4px}
+.stat-delta{font-size:12px;color:#8a8aaa;margin-top:2px}
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#8a8aaa;padding:8px 14px;border-bottom:1px solid rgba(0,0,0,.06);font-weight:500;white-space:nowrap}
+.tbl td{padding:12px 14px;font-size:13px;color:#2d2d44;border-bottom:1px solid rgba(0,0,0,.04)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr{cursor:pointer;transition:background .1s}
+.tbl tbody tr:hover td{background:#faf9f7}
+/* PIPELINE */
+.pipeline{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.pipe-col{min-width:195px;background:#f5f3ef;border-radius:10px;overflow:hidden;flex-shrink:0}
+.pipe-head{padding:11px 14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center}
+.pipe-count{background:rgba(0,0,0,.12);border-radius:10px;padding:1px 7px;font-size:10px}
+.pipe-body{padding:0 8px 8px}
+.pipe-card{background:#fff;border-radius:8px;padding:11px;margin-top:8px;border:1px solid rgba(0,0,0,.05);cursor:pointer;transition:all .18s}
+.pipe-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.1);transform:translateY(-1px)}
+.pipe-card.urgent{border-left:3px solid #c06b6b}
+/* QUICK ACTIONS */
+.qa-btn{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:8px;padding:9px 15px;font-size:13px;color:#2d2d44;cursor:pointer;font-weight:500;transition:all .15s}
+.qa-btn:hover{border-color:#c9a96e;color:#a07840;background:#fffcf5}
+.qa-btn:active{transform:scale(.97)}
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.2);max-height:90vh;overflow-y:auto;width:100%}
+.modal-title{font-family:Georgia,serif;font-size:20px;font-weight:500;color:#1a1a2e;margin-bottom:4px}
+.modal-sub{font-size:12px;color:#8a8aaa;margin-bottom:18px}
+/* MISC */
+.breadcrumb{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:18px}
+.bc-link{color:#a07840;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.bc-link:hover{color:#8a5e22}
+.bc-sep{color:#c8c8d8}.bc-cur{color:#1a1a2e;font-weight:500}
+.tag{font-size:10px;background:#f5f3ef;border-radius:4px;padding:2px 7px;color:#4a4a6a}
+.badge{display:inline-flex;align-items:center;gap:4px;background:#f0f4ff;border:1px solid #d0d8ff;border-radius:20px;padding:3px 9px;font-size:10px;color:#4a5fa8;font-weight:500}
+.tab-bar{display:flex;border-bottom:1px solid rgba(0,0,0,.08);margin-bottom:16px}
+.tab{padding:8px 16px;font-size:13px;color:#8a8aaa;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500;transition:all .15s;white-space:nowrap}
+.tab:hover{color:#2d2d44}.tab.active{color:#a07840;border-bottom-color:#c9a96e}
+.empty{padding:28px;text-align:center;color:#8a8aaa;font-size:13px;font-style:italic}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.search-bar{display:flex;gap:10px;margin-bottom:22px;align-items:center;flex-wrap:wrap}
+/* ACTIVITY */
+.act-item{display:flex;gap:12px;padding:10px 6px;border-bottom:1px solid rgba(0,0,0,.04);transition:background .12s;border-radius:6px}
+.act-item:last-child{border-bottom:none}.act-item:hover{background:#faf9f7}
+.act-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+/* INVOICE */
+.inv-row{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid rgba(0,0,0,.05);transition:background .12s;cursor:pointer}
+.inv-row:hover{background:#faf9f7}.inv-row:last-child{border-bottom:none}
+/* CONTRACT */
+.con-row{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid rgba(0,0,0,.05);transition:background .12s;cursor:pointer}
+.con-row:hover{background:#faf9f7}.con-row:last-child{border-bottom:none}
+/* AUTH BOX */
+.auth-box{background:#faf9f7;border:1px solid #c8c8d8;border-radius:8px;padding:18px;font-size:13px;line-height:1.8;color:#2d2d44;margin-bottom:18px;max-height:260px;overflow-y:auto}
+.tpl-body{font-size:12px;color:#2d2d44;line-height:1.8;white-space:pre-wrap;font-family:inherit;padding:12px;background:#faf9f7;border:1px solid #c8c8d8;border-radius:6px;max-height:280px;overflow-y:auto}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;transition:all .2s}
+/* CHART BARS */
+.bar-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.bar{border-radius:4px 4px 0 0;transition:all .15s}
+.bar:hover{opacity:1!important;transform:scaleY(1.04);transform-origin:bottom}
+/* CONT CARD */
+.cont-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:20px;cursor:pointer;transition:all .2s}
+.cont-card:hover{border-color:#c9a96e;transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.09)}
+.country-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:15px;cursor:pointer;transition:all .18s}
+.country-card:hover{border-color:#c9a96e;transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.prov-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:16px;transition:all .18s}
+.prov-card:hover{border-color:rgba(201,169,110,.5);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.rem-row{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.05);transition:background .12s}
+.rem-row:hover{background:#faf9f7}.rem-row:last-child{border-bottom:none}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.camp-row{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid rgba(0,0,0,.05);transition:background .12s}
+.camp-row:hover{background:#faf9f7}.camp-row:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="logo-area">
+    <div class="logo-name">✦ Serenitas</div>
+    <div class="logo-sub">International Funeral Services</div>
+  </div>
+  <div style="padding:6px 0;flex:1">
+    <div class="nav-sec">Operations</div>
+    <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span class="ni">🏛️</span><span class="nav-label">Dashboard</span></div>
+    <div class="nav-item" data-page="cases" onclick="navigate('cases')"><span class="ni">📋</span><span class="nav-label">Active Cases</span><span class="nav-badge">12</span></div>
+    <div class="nav-sec">Finance</div>
+    <div class="nav-item" data-page="invoices" onclick="navigate('invoices')"><span class="ni">💰</span><span class="nav-label">Invoices</span><span class="nav-zoho">Zoho Books</span></div>
+    <div class="nav-item" data-page="contracts" onclick="navigate('contracts')"><span class="ni">✍️</span><span class="nav-label">Contracts</span><span class="nav-zoho">Zoho Sign</span></div>
+    <div class="nav-item" data-page="analytics" onclick="navigate('analytics')"><span class="ni">📊</span><span class="nav-label">Analytics</span><span class="nav-zoho">Zoho Analytics</span></div>
+    <div class="nav-sec">Partners</div>
+    <div class="nav-item" data-page="database" onclick="navigate('database')"><span class="ni">🗄️</span><span class="nav-label">Provider Database</span></div>
+    <div class="nav-item" data-page="campaigns" onclick="navigate('campaigns')"><span class="ni">📧</span><span class="nav-label">Email Campaigns</span></div>
+    <div class="nav-item" data-page="reminders" onclick="navigate('reminders')"><span class="ni">⏰</span><span class="nav-label">Follow-ups</span></div>
+    <div class="nav-sec">Families</div>
+    <div class="nav-item" data-page="templates" onclick="navigate('templates')"><span class="ni">📋</span><span class="nav-label">Family Templates</span></div>
+    <div class="nav-item" data-page="support" onclick="navigate('support')"><span class="ni">🎗️</span><span class="nav-label">Bereavement Support</span><span class="nav-zoho">Zoho Desk</span></div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="avatar">JS</div>
+    <div><div style="font-size:12px;color:#c8c8d8;font-weight:500">James Sterling</div><div style="font-size:10px;color:#4a4a6a">Director — EMEA</div></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <div id="page-title">Dashboard</div>
+    <div class="topbar-actions" id="topbar-actions"></div>
+  </div>
+  <div id="content"></div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay" class="overlay" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div id="modal-box" class="modal" style="max-width:580px" onclick="event.stopPropagation()">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ═══ DATA ═══
+const CASES = [
+  {id:'SER-0847',name:'Heinrich Müller',family:'Müller Family',flag:'🇩🇪',city:'Berlin',religion:'Lutheran',service:'Full Burial',status:'urgent',assigned:'Klaus W.',amount:4200,date:'2024-03-18'},
+  {id:'SER-0846',name:'Haruto Tanaka',family:'Tanaka Family',flag:'🇯🇵',city:'Tokyo',religion:'Buddhist',service:'Buddhist Ceremony',status:'pending',assigned:'Yuki N.',amount:5800,date:'2024-03-20'},
+  {id:'SER-0845',name:'Amira El-Sayed',family:'El-Sayed Family',flag:'🇪🇬',city:'Cairo',religion:'Islamic',service:'Islamic Burial',status:'active',assigned:'Hassan M.',amount:2900,date:'2024-03-19'},
+  {id:'SER-0844',name:'Sophie Beaumont',family:'Beaumont Estate',flag:'🇫🇷',city:'Lyon',religion:'Catholic',service:'Cremation',status:'pending',assigned:'Claire D.',amount:3100,date:'2024-03-22'},
+  {id:'SER-0843',name:'Rajiv Patel',family:'Patel Family',flag:'🇬🇧',city:'London',religion:'Hindu',service:'Hindu Ceremony',status:'active',assigned:'Priya K.',amount:4600,date:'2024-03-21'},
+  {id:'SER-0842',name:'Carlos García Jr.',family:'García Estate',flag:'🇲🇽',city:'Mexico City',religion:'Catholic',service:'Catholic Mass',status:'aftercare',assigned:'Maria R.',amount:2750,date:'2024-03-10'},
+  {id:'SER-0841',name:'Yuki Chen',family:'Chen Family',flag:'🇸🇬',city:'Singapore',religion:'Buddhist',service:'Cremation',status:'active',assigned:'Wei L.',amount:3900,date:'2024-03-17'},
+  {id:'SER-0840',name:'Emeka Okafor',family:'Okafor Estate',flag:'🇳🇬',city:'Lagos',religion:'Christian',service:'Full Burial',status:'aftercare',assigned:'Chidi O.',amount:2400,date:'2024-03-08'},
+];
+
+const INVOICES = [
+  {id:'INV-2024-0284',case:'SER-0842',client:'García Estate',flag:'🇲🇽',amount:2750,issued:'2024-03-10',due:'2024-03-24',status:'paid',service:'Catholic Mass — Mexico City'},
+  {id:'INV-2024-0283',case:'SER-0843',client:'Patel Family',flag:'🇬🇧',amount:4600,issued:'2024-03-15',due:'2024-03-29',status:'pending',service:'Hindu Ceremony — London'},
+  {id:'INV-2024-0282',case:'SER-0845',client:'El-Sayed Family',flag:'🇪🇬',amount:2900,issued:'2024-03-18',due:'2024-04-01',status:'pending',service:'Islamic Burial — Cairo'},
+  {id:'INV-2024-0281',case:'SER-0840',client:'Okafor Estate',flag:'🇳🇬',amount:2400,issued:'2024-03-08',due:'2024-03-22',status:'overdue',service:'Full Burial — Lagos'},
+  {id:'INV-2024-0280',case:'SER-0841',client:'Chen Family',flag:'🇸🇬',amount:3900,issued:'2024-03-17',due:'2024-03-31',status:'draft',service:'Cremation — Singapore'},
+  {id:'INV-2024-0279',client:'Tanaka Family',flag:'🇯🇵',amount:5800,issued:'2024-03-20',due:'2024-04-03',status:'pending',service:'Buddhist Ceremony — Tokyo'},
+];
+
+const CONTRACTS = [
+  {id:'CON-2024-0118',case:'SER-0843',client:'Patel Family',flag:'🇬🇧',type:'Service Agreement',signed:'2024-03-16',status:'signed',signatories:['Priya K.','James Sterling']},
+  {id:'CON-2024-0117',case:'SER-0846',client:'Tanaka Family',flag:'🇯🇵',type:'Service Agreement',signed:null,due:'2024-03-25',status:'awaiting',signatories:['Hiroshi Y.']},
+  {id:'CON-2024-0116',case:'SER-0842',client:'García Estate',flag:'🇲🇽',type:'Repatriation Auth',signed:'2024-03-10',status:'signed',signatories:['Carlos G.','James Sterling']},
+  {id:'CON-2024-0115',case:'SER-0845',client:'El-Sayed Family',flag:'🇪🇬',type:'Service Agreement',signed:null,due:'2024-03-20',status:'awaiting',signatories:[]},
+  {id:'CON-2024-0114',case:'SER-0841',client:'Chen Family',flag:'🇸🇬',type:'Power of Attorney',signed:'2024-03-17',status:'signed',signatories:['Wei L.','James Sterling']},
+  {id:'CON-2024-0113',case:'SER-0840',client:'Okafor Estate',flag:'🇳🇬',type:'Service Agreement',signed:'2024-03-09',status:'signed',signatories:['Chidi O.','James Sterling']},
+];
+
+const SUPPORT_TICKETS = [
+  {id:'TKT-001',family:'Tanaka Family',flag:'🇯🇵',subject:'Follow-up counselling session request',priority:'high',status:'open',date:'2024-03-20'},
+  {id:'TKT-002',family:'García Estate',flag:'🇲🇽',subject:'Certificate of Death — Spanish translation needed',priority:'medium',status:'in-progress',date:'2024-03-12'},
+  {id:'TKT-003',family:'Patel Family',flag:'🇬🇧',subject:'Memorial service feedback',priority:'low',status:'resolved',date:'2024-03-18'},
+  {id:'TKT-004',family:'Chen Family',flag:'🇸🇬',subject:'Grief support resource request',priority:'medium',status:'open',date:'2024-03-19'},
+  {id:'TKT-005',family:'Müller Family',flag:'🇩🇪',subject:'Urgent — transport documentation',priority:'urgent',status:'open',date:'2024-03-18'},
+];
+
+const PIPELINE_COLS = [
+  {stage:'First Contact',color:'#9a6b00',bg:'#fff8e8',count:8,cards:[
+    {name:'Ahmad Al-Rashid',sub:'🇸🇦 Riyadh · Islamic',tags:['🕌 Islamic','📞 Called']},
+    {name:'Marie Fontaine',sub:'🇫🇷 Paris · Catholic',tags:['⛪ Catholic','💬 Chat']},
+  ]},
+  {stage:'Arrangement',color:'#3a5aa8',bg:'#e8f0ff',count:14,cards:[
+    {name:'Yuki Tanaka Family',sub:'🇯🇵 Tokyo · Buddhist',tags:['🪷 Buddhist','✍️ Contract']},
+    {name:"O'Brien Family",sub:'🇮🇪 Dublin · Catholic',tags:['⛪ Catholic','📦 Casket']},
+  ]},
+  {stage:'Service Day',color:'#c04040',bg:'#fef0f0',count:6,cards:[
+    {name:'Müller Family',sub:'🇩🇪 Berlin · TODAY',tags:['⚠️ Urgent'],urgent:true},
+    {name:'Patel Estate',sub:'🇬🇧 London · Hindu',tags:['🪔 Hindu','🔥 Cremation']},
+  ]},
+  {stage:'Aftercare',color:'#3a7a42',bg:'#edf7ef',count:11,cards:[
+    {name:'Chen Family',sub:'🇸🇬 Singapore · Buddhist',tags:['🎗️ Support','📧 Follow-up']},
+    {name:'Okafor Estate',sub:'🇳🇬 Lagos · Christian',tags:['✅ Complete','⭐ Review']},
+  ]},
+  {stage:'Closed',color:'#6060a0',bg:'#f0f0f8',count:108,cards:[
+    {name:'Anderson Family',sub:'🇺🇸 New York · Non-Religious',tags:['✅ Archived'],dim:true},
+  ]},
+];
+
+const ACTIVITY = [
+  {color:'#c9a96e',text:'Contract signed by Tanaka Family via Zoho Sign',time:'2 mins ago'},
+  {color:'#6b8f71',text:'Invoice #INV-2024-0284 paid — García Estate · $2,750',time:'18 mins ago'},
+  {color:'#c06b6b',text:'Urgent: Müller service in 3 hours — confirm hearse',time:'32 mins ago'},
+  {color:'#4a7fa5',text:'New case opened — Ahmad Al-Rashid 🇸🇦 Riyadh',time:'1 hour ago'},
+  {color:'#8a8aaa',text:'Bereavement follow-up sent to Chen Family',time:'2 hours ago'},
+  {color:'#9b59b6',text:'Invoice #INV-2024-0280 — Chen Family draft created',time:'3 hours ago'},
+];
+
+const DB = {
+  "Africa":{flag:"🌍",color:"#c9622f",countries:[
+    {name:"Egypt",flag:"🇪🇬",providers:[
+      {id:"eg1",name:"Al-Rahma Funeral Services",city:"Cairo",contact:"Ahmed Mostafa",email:"ahmed@alrahma.eg",phone:"+20 2 2345 6789",religion:["Islamic","Non-religious"],rating:4.8,status:"active"},
+      {id:"eg2",name:"Alexandria Memorial",city:"Alexandria",contact:"Sara Khalil",email:"info@alexmemorial.eg",phone:"+20 3 4567 8901",religion:["Islamic","Christian"],rating:4.5,status:"prospect"},
+    ]},
+    {name:"Nigeria",flag:"🇳🇬",providers:[
+      {id:"ng1",name:"Lagos Dignity Funeral Home",city:"Lagos",contact:"Chidi Okafor",email:"chidi@lagosdiginity.ng",phone:"+234 1 234 5678",religion:["Christian","Islamic","Traditional"],rating:4.6,status:"active"},
+      {id:"ng2",name:"Abuja Memorial Centre",city:"Abuja",contact:"Ngozi Adeyemi",email:"ngozi@abujamemorial.ng",phone:"+234 9 876 5432",religion:["Christian","Islamic"],rating:4.3,status:"prospect"},
+    ]},
+    {name:"South Africa",flag:"🇿🇦",providers:[
+      {id:"za1",name:"Cape Town Funeral Services",city:"Cape Town",contact:"Willem Van Der Berg",email:"willem@capefuneral.co.za",phone:"+27 21 123 4567",religion:["Christian","Jewish","Islamic"],rating:4.9,status:"active"},
+    ]},
+    {name:"Kenya",flag:"🇰🇪",providers:[
+      {id:"ke1",name:"Nairobi Memorial Services",city:"Nairobi",contact:"James Mwangi",email:"james@nairobimemorial.ke",phone:"+254 20 234 5678",religion:["Christian","Islamic"],rating:4.4,status:"prospect"},
+    ]},
+  ]},
+  "Asia":{flag:"🌏",color:"#e8533a",countries:[
+    {name:"Saudi Arabia",flag:"🇸🇦",providers:[
+      {id:"sa1",name:"Al-Ihsan Funeral Services",city:"Riyadh",contact:"Abdullah Al-Qahtani",email:"info@alihsan.sa",phone:"+966 11 234 5678",religion:["Islamic"],rating:4.9,status:"active"},
+      {id:"sa2",name:"Makkah Funeral Care",city:"Jeddah",contact:"Khalid Al-Harbi",email:"khalid@makkahcare.sa",phone:"+966 12 345 6789",religion:["Islamic"],rating:4.7,status:"active"},
+    ]},
+    {name:"Japan",flag:"🇯🇵",providers:[
+      {id:"jp1",name:"Tokyo Sōgi Center",city:"Tokyo",contact:"Hiroshi Yamamoto",email:"h.yamamoto@tokyosogi.jp",phone:"+81 3 1234 5678",religion:["Buddhist","Shinto","Non-religious"],rating:5.0,status:"active"},
+      {id:"jp2",name:"Osaka Memorial House",city:"Osaka",contact:"Yuki Tanaka",email:"y.tanaka@osakahouse.jp",phone:"+81 6 2345 6789",religion:["Buddhist","Shinto"],rating:4.7,status:"prospect"},
+    ]},
+    {name:"India",flag:"🇮🇳",providers:[
+      {id:"in1",name:"Mumbai Antim Sanskar",city:"Mumbai",contact:"Rajesh Patel",email:"rajesh@antimsanskar.in",phone:"+91 22 2345 6789",religion:["Hindu","Islamic","Christian","Sikh","Jewish"],rating:4.6,status:"active"},
+      {id:"in2",name:"Delhi Peace Services",city:"New Delhi",contact:"Priya Sharma",email:"priya@delhipeace.in",phone:"+91 11 3456 7890",religion:["Hindu","Islamic","Sikh","Christian"],rating:4.5,status:"prospect"},
+    ]},
+    {name:"UAE",flag:"🇦🇪",providers:[
+      {id:"ae1",name:"Dubai Al-Karama Funeral",city:"Dubai",contact:"Omar Al-Mansoori",email:"omar@alkarama.ae",phone:"+971 4 234 5678",religion:["Islamic","Christian","Hindu","Non-religious"],rating:4.8,status:"active"},
+    ]},
+  ]},
+  "Europe":{flag:"🌍",color:"#3a5aa8",countries:[
+    {name:"United Kingdom",flag:"🇬🇧",providers:[
+      {id:"uk1",name:"London Memorial Services",city:"London",contact:"James Harrison",email:"j.harrison@londonmemorial.co.uk",phone:"+44 20 1234 5678",religion:["Christian","Islamic","Jewish","Hindu","Non-religious"],rating:4.8,status:"active"},
+      {id:"uk2",name:"Manchester Funeral Care",city:"Manchester",contact:"Sarah O'Brien",email:"sarah@manchesterfuneral.co.uk",phone:"+44 161 234 5678",religion:["Christian","Islamic","Non-religious"],rating:4.5,status:"prospect"},
+    ]},
+    {name:"Germany",flag:"🇩🇪",providers:[
+      {id:"de1",name:"Berlin Bestattungen GmbH",city:"Berlin",contact:"Klaus Müller",email:"k.mueller@berlin-bestattungen.de",phone:"+49 30 1234 5678",religion:["Protestant","Catholic","Islamic","Jewish"],rating:4.7,status:"active"},
+    ]},
+    {name:"France",flag:"🇫🇷",providers:[
+      {id:"fr1",name:"Paris Pompes Funèbres",city:"Paris",contact:"Jean-Pierre Dubois",email:"jp.dubois@parisfuneraires.fr",phone:"+33 1 2345 6789",religion:["Catholic","Islamic","Jewish","Non-religious"],rating:4.8,status:"active"},
+    ]},
+    {name:"Italy",flag:"🇮🇹",providers:[
+      {id:"it1",name:"Roma Onoranze Funebri",city:"Rome",contact:"Marco Rossi",email:"m.rossi@romaonoranze.it",phone:"+39 06 1234 5678",religion:["Catholic","Jewish","Non-religious"],rating:4.6,status:"active"},
+    ]},
+  ]},
+  "Americas":{flag:"🌎",color:"#3a7a42",countries:[
+    {name:"United States",flag:"🇺🇸",providers:[
+      {id:"us1",name:"New York Memorial Group",city:"New York",contact:"Michael Cohen",email:"m.cohen@nymemorial.com",phone:"+1 212 234 5678",religion:["Christian","Jewish","Islamic","Hindu","Non-religious"],rating:4.9,status:"active"},
+      {id:"us2",name:"LA Dignity Mortuary",city:"Los Angeles",contact:"Maria Gonzalez",email:"maria@ladignity.com",phone:"+1 310 345 6789",religion:["Christian","Islamic","Buddhist","Jewish","Non-religious"],rating:4.7,status:"active"},
+    ]},
+    {name:"Mexico",flag:"🇲🇽",providers:[
+      {id:"mx1",name:"Ciudad de México Memorial",city:"Mexico City",contact:"Carlos García",email:"carlos@cdmxmemorial.mx",phone:"+52 55 1234 5678",religion:["Catholic","Non-religious"],rating:4.5,status:"active"},
+    ]},
+    {name:"Canada",flag:"🇨🇦",providers:[
+      {id:"ca1",name:"Toronto Heritage Funeral",city:"Toronto",contact:"David McLean",email:"david@torontoheritage.ca",phone:"+1 416 234 5678",religion:["Christian","Islamic","Jewish","Hindu","Non-religious"],rating:4.8,status:"active"},
+    ]},
+  ]},
+  "Oceania":{flag:"🌏",color:"#6b4fa8",countries:[
+    {name:"Australia",flag:"🇦🇺",providers:[
+      {id:"au1",name:"Sydney Memorial Services",city:"Sydney",contact:"Thomas Williams",email:"thomas@sydneymemorial.com.au",phone:"+61 2 1234 5678",religion:["Christian","Islamic","Buddhist","Jewish","Hindu","Non-religious"],rating:4.7,status:"active"},
+      {id:"au2",name:"Melbourne Funeral Directors",city:"Melbourne",contact:"Emma Johnson",email:"emma@melbournefuneral.com.au",phone:"+61 3 2345 6789",religion:["Christian","Non-religious"],rating:4.6,status:"prospect"},
+    ]},
+  ]},
+};
+
+const EMAIL_TEMPLATES = {
+  initial:{label:"Initial Outreach",subject:"Partnership Opportunity — Serenitas International Funeral Services",
+    body:`Dear {{contact}},\n\nI hope this message finds you well.\n\nMy name is James Sterling, Regional Director at Serenitas International Funeral Services. We are a globally operating network specializing in cross-border funeral coordination, repatriation services, and culturally sensitive end-of-life care.\n\nWe have identified {{company}} as a distinguished provider in {{city}}, and believe there is a strong opportunity for a mutually beneficial partnership.\n\nWhat we offer our partners:\n• Referrals for international families requiring local services in your area\n• Shared documentation and compliance support\n• Competitive revenue-sharing arrangements\n• Joint marketing through our international network\n\nWe would be honoured to schedule a brief call to explore how we can collaborate.\n\nWarm regards,\nJames Sterling\nRegional Director — EMEA\nSerenitas International Funeral Services`},
+  followup:{label:"Follow-up",subject:"Following Up — Serenitas Partnership | {{company}}",
+    body:`Dear {{contact}},\n\nI wanted to follow up on my previous message regarding a potential partnership between Serenitas and {{company}}.\n\nWe remain genuinely interested in exploring how we might support each other in serving international families in {{city}} and beyond.\n\nKind regards,\nJames Sterling\nRegional Director — EMEA\nSerenitas International Funeral Services`},
+  reminder:{label:"Final Reminder",subject:"Final Note — Serenitas & {{company}} Partnership",
+    body:`Dear {{contact}},\n\nThis is a final note regarding our proposed partnership.\n\nShould you wish to explore a collaboration at any point — now or in the future — please do not hesitate to contact us. We are building a network of exceptional providers across 60+ countries and believe {{company}} would be a valued partner.\n\nWith respect,\nJames Sterling\nRegional Director — EMEA\nSerenitas International Funeral Services`},
+};
+
+// ─── STATE ───
+let page='dashboard',selCont=null,selCountry=null,searchQ='',filterStatus='all',campFilter='all',invFilter='all',conFilter='all',tktFilter='all';
+let campaigns=[
+  {id:'c1',provider:'Al-Ihsan Funeral Services',country:'Saudi Arabia',flag:'🇸🇦',contact:'Abdullah Al-Qahtani',email:'info@alihsan.sa',type:'initial',status:'sent',date:'2024-03-10',opened:true,replied:false},
+  {id:'c2',provider:'Tokyo Sōgi Center',country:'Japan',flag:'🇯🇵',contact:'Hiroshi Yamamoto',email:'h.yamamoto@tokyosogi.jp',type:'followup',status:'scheduled',date:'2024-03-25',opened:false,replied:false},
+  {id:'c3',provider:'London Memorial Services',country:'UK',flag:'🇬🇧',contact:'James Harrison',email:'j.harrison@londonmemorial.co.uk',type:'initial',status:'replied',date:'2024-03-08',opened:true,replied:true},
+  {id:'c4',provider:'New York Memorial Group',country:'USA',flag:'🇺🇸',contact:'Michael Cohen',email:'m.cohen@nymemorial.com',type:'followup',status:'sent',date:'2024-03-15',opened:true,replied:false},
+  {id:'c5',provider:'Berlin Bestattungen GmbH',country:'Germany',flag:'🇩🇪',contact:'Klaus Müller',email:'k.mueller@berlin-bestattungen.de',type:'initial',status:'sent',date:'2024-03-12',opened:false,replied:false},
+];
+let invoices=[...INVOICES];
+let famStep=0,famForm={};
+
+function allProviders(){
+  const l=[];
+  Object.entries(DB).forEach(([cont,cd])=>{
+    cd.countries.forEach(c=>c.providers.forEach(p=>l.push({...p,continent:cont,country:c.name,countryFlag:c.flag})));
+  });
+  return l;
+}
+
+// ─── NAVIGATE ───
+function navigate(p){
+  page=p;selCont=null;selCountry=null;searchQ='';filterStatus='all';campFilter='all';invFilter='all';conFilter='all';tktFilter='all';
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.page===p));
+  const titles={dashboard:'Dashboard',cases:'Active Cases',invoices:'Invoices',contracts:'Contracts',analytics:'Analytics',database:'Provider Database',campaigns:'Email Campaigns',reminders:'Follow-ups & Reminders',templates:'Family Templates',support:'Bereavement Support'};
+  document.getElementById('page-title').textContent=titles[p]||p;
+  render();
+}
+
+function render(){
+  const ta=document.getElementById('topbar-actions');
+  ta.innerHTML='';
+  const c=document.getElementById('content');
+  const pages={
+    dashboard:renderDashboard,cases:renderCases,invoices:renderInvoices,contracts:renderContracts,
+    analytics:renderAnalytics,database:renderDatabase,campaigns:renderCampaigns,
+    reminders:renderReminders,templates:renderTemplates,support:renderSupport,
+  };
+  // topbar buttons
+  if(page==='cases') ta.innerHTML=`<button class="btn btn-ghost" onclick="">🔍 Search</button><button class="btn btn-gold" onclick="openNewCase()">+ New Case</button>`;
+  if(page==='invoices') ta.innerHTML=`<button class="btn btn-ghost" onclick="">↗ Export</button><button class="btn btn-gold" onclick="openNewInvoice()">+ New Invoice</button>`;
+  if(page==='contracts') ta.innerHTML=`<button class="btn btn-gold" onclick="openNewContract()">+ New Contract</button>`;
+  if(page==='campaigns') ta.innerHTML=`<button class="btn btn-gold" onclick="openCompose(null)">+ Compose</button>`;
+  if(page==='templates') ta.innerHTML=`<button class="btn btn-gold" onclick="openFamilyModal()">+ New Family File</button>`;
+  if(page==='support') ta.innerHTML=`<button class="btn btn-gold" onclick="">+ New Ticket</button>`;
+  if(page==='database') ta.innerHTML=`<button class="btn btn-gold" onclick="navigate('campaigns');setTimeout(()=>openCompose(null),50)">+ New Campaign</button>`;
+  c.innerHTML=(pages[page]||renderDashboard)();
+  afterRender();
+}
+
+// ═══════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════
+function renderDashboard(){
+  const qaHTML=['📝 New Arrangement','📄 Create Invoice','✍️ Send Contract','📦 Check Inventory','📧 Family Message','🗓️ Schedule Service'].map(l=>`<div class="qa-btn">${l}</div>`).join('');
+
+  const statsHTML=[
+    {l:'Active Cases',v:CASES.filter(c=>c.status==='active'||c.status==='urgent').length,d:'Across 14 countries',dc:'#6b8f71',i:'📋',a:'#c9a96e'},
+    {l:'Monthly Revenue',v:'$28.4K',d:'↑ 12.4% vs last month',dc:'#6b8f71',i:'💰',a:'#6b8f71'},
+    {l:'Open Invoices',v:invoices.filter(i=>i.status==='pending').length,d:`$${invoices.filter(i=>i.status==='pending').reduce((a,i)=>a+i.amount,0).toLocaleString()} outstanding`,dc:'#9a6b00',i:'💳',a:'#c9a96e'},
+    {l:'Urgent Actions',v:CASES.filter(c=>c.status==='urgent').length+invoices.filter(i=>i.status==='overdue').length,d:'Cases & overdue invoices',dc:'#c06b6b',i:'⏰',a:'#c06b6b'},
+  ].map(s=>`<div class="stat-card"><div class="stat-bar" style="background:${s.a}"></div>
+    <div style="position:absolute;top:14px;right:14px;font-size:20px;opacity:.12">${s.i}</div>
+    <div class="stat-label">${s.l}</div><div class="stat-val">${s.v}</div>
+    <div class="stat-delta" style="color:${s.dc}">${s.d}</div></div>`).join('');
+
+  const pipeHTML=PIPELINE_COLS.map(col=>`<div class="pipe-col">
+    <div class="pipe-head" style="background:${col.bg};color:${col.color}">${col.stage}<span class="pipe-count">${col.count}</span></div>
+    <div class="pipe-body">${col.cards.map(card=>`<div class="pipe-card ${card.urgent?'urgent':''}" style="opacity:${card.dim?.7:1}">
+      <div style="font-weight:600;font-size:13px;color:#1a1a2e">${card.name}</div>
+      <div style="font-size:11px;color:#8a8aaa;margin-top:2px">${card.sub}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${card.tags.map(t=>`<span class="tag" style="${card.urgent&&t.includes('⚠️')?'color:#c06b6b':''}">${t}</span>`).join('')}</div>
+    </div>`).join('')}</div>
+  </div>`).join('');
+
+  const actHTML=ACTIVITY.map((a,i)=>`<div class="act-item">
+    <div class="act-dot" style="background:${a.color}"></div>
+    <div><div style="font-size:12.5px;color:#2d2d44;line-height:1.5">${a.text}</div>
+    <div style="font-size:11px;color:#8a8aaa;margin-top:1px">${a.time}</div></div>
+  </div>`).join('');
+
+  const recentInv=invoices.slice(0,4).map(inv=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.05)">
+    <div><div style="font-size:13px;font-weight:500;color:#1a1a2e">${inv.client} ${inv.flag}</div>
+    <div style="font-size:11px;color:#8a8aaa">${inv.id}</div></div>
+    <div style="text-align:right"><div style="font-size:13px;font-weight:600;color:#1a1a2e">$${inv.amount.toLocaleString()}</div>
+    <span class="pill p-${inv.status}">${inv.status}</span></div>
+  </div>`).join('');
+
+  return `
+  <div style="display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap">${qaHTML}</div>
+  <div class="g4" style="margin-bottom:22px">${statsHTML}</div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+    <div style="font-family:Georgia,serif;font-size:17px;font-weight:500">Case Pipeline <span style="font-size:11px;color:#8a8aaa;font-weight:400">— Zoho CRM</span></div>
+    <span style="font-size:12px;color:#a07840;cursor:pointer;text-decoration:underline" onclick="navigate('cases')">View all cases →</span>
+  </div>
+  <div class="pipeline" style="margin-bottom:22px">${pipeHTML}</div>
+  <div class="g2">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Recent Invoices</div><div class="card-sub">Zoho Books</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('invoices')">View all</button></div>
+        <div style="padding:0 18px 8px">${recentInv}</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">Pending Contracts</div></div>
+        <div style="padding:0 18px 8px">
+          ${CONTRACTS.filter(c=>c.status==='awaiting').map(con=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.05)">
+            <div><div style="font-size:13px;font-weight:500">${con.client} ${con.flag}</div>
+            <div style="font-size:11px;color:#8a8aaa">${con.type}</div></div>
+            <button class="btn btn-blue btn-sm" onclick="navigate('contracts')">Review</button>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="card-head"><div class="card-title">Recent Activity</div><span class="badge">🔔 Zoho Desk</span></div>
+        <div style="padding:10px 16px">${actHTML}</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">Support Tickets</div>
+          <span style="font-size:12px;color:#c06b6b;font-weight:500">${SUPPORT_TICKETS.filter(t=>t.status==='open').length} open</span></div>
+        <div style="padding:0 18px 8px">
+          ${SUPPORT_TICKETS.slice(0,3).map(t=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.04)">
+            <div><div style="font-size:13px;font-weight:500">${t.family} ${t.flag}</div>
+            <div style="font-size:11px;color:#8a8aaa">${t.subject.slice(0,40)}…</div></div>
+            <span class="pill" style="${t.priority==='urgent'?'background:#fef0f0;color:#c04040':t.priority==='high'?'background:#fff8e8;color:#9a6b00':'background:#f5f3ef;color:#8a8aaa'}">${t.priority}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// CASES
+// ═══════════════════════════════════════════════════
+function renderCases(){
+  const STATUS={urgent:{cls:'p-urgent',label:'🔴 Urgent'},pending:{cls:'p-pending',label:'🟡 Arranging'},active:{cls:'p-active',label:'🟢 Active'},aftercare:{cls:'p-aftercare',label:'✓ Aftercare'}};
+  const tabs=['All','Active','Urgent','Aftercare'].map(t=>`<div class="tab ${filterStatus===(t==='All'?'all':t.toLowerCase())?'active':''}" onclick="setFilter('${t==='All'?'all':t.toLowerCase()}')">${t}</div>`).join('');
+  const list=CASES.filter(c=>filterStatus==='all'||c.status===filterStatus);
+  const rows=list.map(c=>`<tr onclick="viewCase('${c.id}')">
+    <td><div style="font-weight:500;color:#1a1a2e">${c.name}</div><div style="font-size:11px;color:#8a8aaa">${c.family} · #${c.id}</div></td>
+    <td>${c.flag} ${c.city}</td><td>${c.religion}</td><td>${c.service}</td>
+    <td><span class="pill ${STATUS[c.status].cls}">${STATUS[c.status].label}</span></td>
+    <td>$${c.amount.toLocaleString()}</td><td>${c.assigned}</td>
+    <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();navigate('invoices')">Invoice</button></td>
+  </tr>`).join('');
+  return `<div class="card">
+    <div class="card-head"><div><div class="card-title">All Cases</div><div class="card-sub">${list.length} cases</div></div>
+      <div class="tab-bar" style="border:none;margin:0">${tabs}</div></div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr>
+      <th>Deceased / Family</th><th>Location</th><th>Religion</th><th>Service</th><th>Status</th><th>Value</th><th>Assigned</th><th></th>
+    </tr></thead><tbody>${rows}</tbody></table></div>
+  </div>`;
+}
+
+function viewCase(id){
+  const c=CASES.find(x=>x.id===id);
+  if(!c)return;
+  const STATUS={urgent:{cls:'p-urgent',label:'🔴 Urgent'},pending:{cls:'p-pending',label:'🟡 Arranging'},active:{cls:'p-active',label:'🟢 Active'},aftercare:{cls:'p-aftercare',label:'✓ Aftercare'}};
+  openModal(520,`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+      <div><div class="modal-title">${c.name}</div><div style="font-size:12px;color:#8a8aaa">#${c.id}</div></div>
+      <span class="pill ${STATUS[c.status].cls}">${STATUS[c.status].label}</span>
+    </div>
+    ${[['Family',c.family],['Location',`${c.flag} ${c.city}`],['Religion',c.religion],['Service',c.service],['Value','$'+c.amount.toLocaleString()],['Assigned To',c.assigned],['Date',c.date]].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px"><span style="color:#8a8aaa">${k}</span><span style="font-weight:500">${v}</span></div>`).join('')}
+    <div style="display:flex;gap:10px;margin-top:20px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      <button class="btn btn-ghost" onclick="navigate('invoices');closeModal()">💰 Invoice</button>
+      <button class="btn btn-gold" onclick="navigate('contracts');closeModal()">✍️ Contract</button>
+    </div>`);
+}
+
+function openNewCase(){
+  openModal(540,`
+    <div class="modal-title">New Case</div>
+    <div class="modal-sub">Create and assign a new funeral service case</div>
+    <div class="field-row" style="gap:14px;margin-bottom:14px">
+      ${mfield('Deceased Name','','Full name')} ${mfield('Family Name','','Family / estate name')}
+      ${mfield('Country','','e.g. Egypt','select',['Egypt','Saudi Arabia','UK','Germany','France','Japan','USA'])}
+      ${mfield('Religion','','','select',['Islamic','Catholic','Protestant','Hindu','Buddhist','Jewish','Non-religious'])}
+      ${mfield('Service Type','','','select',['Full Burial','Cremation','Repatriation','Memorial Only','Green Burial'])}
+      ${mfield('Assigned To','','Staff member')}
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="closeModal()">Create Case</button>
+    </div>`);
+}
+
+// ═══════════════════════════════════════════════════
+// INVOICES
+// ═══════════════════════════════════════════════════
+function renderInvoices(){
+  const total=invoices.reduce((a,i)=>a+i.amount,0);
+  const paid=invoices.filter(i=>i.status==='paid').reduce((a,i)=>a+i.amount,0);
+  const outstanding=invoices.filter(i=>i.status==='pending').reduce((a,i)=>a+i.amount,0);
+  const overdue=invoices.filter(i=>i.status==='overdue').reduce((a,i)=>a+i.amount,0);
+  const stats=`<div class="g4" style="margin-bottom:22px">
+    ${[{l:'Total Invoiced',v:'$'+total.toLocaleString(),a:'#c9a96e'},{l:'Paid',v:'$'+paid.toLocaleString(),a:'#6b8f71'},{l:'Outstanding',v:'$'+outstanding.toLocaleString(),a:'#c9a96e'},{l:'Overdue',v:'$'+overdue.toLocaleString(),a:'#c06b6b'}].map(s=>`<div class="stat-card"><div class="stat-bar" style="background:${s.a}"></div><div class="stat-label">${s.l}</div><div class="stat-val">${s.v}</div></div>`).join('')}
+  </div>`;
+  const tabs=['all','paid','pending','overdue','draft'].map(s=>`<div class="tab ${invFilter===s?'active':''}" onclick="setInvFilter('${s}')">${s.charAt(0).toUpperCase()+s.slice(1)}</div>`).join('');
+  const list=invoices.filter(i=>invFilter==='all'||i.status===invFilter);
+  const rows=list.map(inv=>`<tr onclick="viewInvoice('${inv.id}')">
+    <td><span style="font-weight:500;color:#1a1a2e">${inv.id}</span></td>
+    <td>${inv.flag} ${inv.client}</td>
+    <td style="font-size:12px;color:#8a8aaa">${inv.service||'—'}</td>
+    <td>${inv.issued}</td><td>${inv.due||'—'}</td>
+    <td style="font-weight:600;color:#1a1a2e">$${inv.amount.toLocaleString()}</td>
+    <td><span class="pill p-${inv.status}">${inv.status}</span></td>
+    <td>
+      ${inv.status==='draft'?`<button class="btn btn-blue btn-sm" onclick="event.stopPropagation();markInvSent('${inv.id}')">Send</button>`:''}
+      ${inv.status==='pending'?`<button class="btn btn-gold btn-sm" onclick="event.stopPropagation();markInvPaid('${inv.id}')">Mark Paid</button>`:''}
+      ${inv.status==='overdue'?`<button class="btn btn-danger btn-sm" onclick="event.stopPropagation()">Remind</button>`:''}
+    </td>
+  </tr>`).join('');
+  return `${stats}<div class="card">
+    <div class="card-head"><div><div class="card-title">Invoices</div><div class="card-sub">Zoho Books · ${list.length} records</div></div>
+      <div class="tab-bar" style="border:none;margin:0">${tabs}</div></div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr>
+      <th>Invoice #</th><th>Client</th><th>Service</th><th>Issued</th><th>Due</th><th>Amount</th><th>Status</th><th></th>
+    </tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty">No invoices found</td></tr>'}</tbody></table></div>
+  </div>`;
+}
+
+function markInvPaid(id){invoices=invoices.map(i=>i.id===id?{...i,status:'paid'}:i);render();}
+function markInvSent(id){invoices=invoices.map(i=>i.id===id?{...i,status:'pending'}:i);render();}
+function setInvFilter(s){invFilter=s;render();}
+
+function viewInvoice(id){
+  const inv=invoices.find(x=>x.id===id);if(!inv)return;
+  openModal(520,`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+      <div><div class="modal-title">${inv.id}</div><div class="modal-sub">Zoho Books Invoice</div></div>
+      <span class="pill p-${inv.status}">${inv.status}</span>
+    </div>
+    <div style="background:#faf9f7;border:1px solid #c8c8d8;border-radius:8px;padding:18px;margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <div><div style="font-size:11px;color:#8a8aaa">BILL TO</div><div style="font-size:14px;font-weight:600;margin-top:2px">${inv.client} ${inv.flag}</div></div>
+        <div style="text-align:right"><div style="font-size:11px;color:#8a8aaa">AMOUNT DUE</div><div style="font-family:Georgia,serif;font-size:28px;font-weight:600;color:#1a1a2e">$${inv.amount.toLocaleString()}</div></div>
+      </div>
+      <div style="border-top:1px solid #c8c8d8;padding-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:#8a8aaa">Service</span><span>${inv.service||'Funeral Services'}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:#8a8aaa">Issued</span><span>${inv.issued}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8a8aaa">Due</span><span>${inv.due||'—'}</span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      ${inv.status==='pending'?`<button class="btn btn-gold" onclick="markInvPaid('${inv.id}');closeModal()">✓ Mark as Paid</button>`:''}
+      <button class="btn btn-ghost" onclick="closeModal()">🖨 Print</button>
+    </div>`);
+}
+
+function openNewInvoice(){
+  openModal(540,`
+    <div class="modal-title">New Invoice</div><div class="modal-sub">Zoho Books</div>
+    <div class="field-row" style="gap:14px;margin-bottom:14px">
+      ${mfield('Client Name','','Family or estate name')}
+      ${mfield('Amount (USD)','','0.00')}
+      ${mfield('Service Description','','e.g. Islamic Burial — Cairo')}
+      ${mfield('Issue Date','','','date')}
+      ${mfield('Due Date','','','date')}
+      ${mfield('Status','','','select',['draft','pending','paid'])}
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="createInvoice()">Create Invoice</button>
+    </div>`);
+}
+function createInvoice(){
+  invoices.unshift({id:'INV-2024-'+(invoices.length+300),client:'New Client',flag:'🌍',amount:0,issued:new Date().toISOString().split('T')[0],due:'',status:'draft',service:'Funeral Services'});
+  closeModal();render();
+}
+
+// ═══════════════════════════════════════════════════
+// CONTRACTS
+// ═══════════════════════════════════════════════════
+function renderContracts(){
+  const tabs=['all','signed','awaiting'].map(s=>`<div class="tab ${conFilter===s?'active':''}" onclick="setConFilter('${s}')">${s.charAt(0).toUpperCase()+s.slice(1)}</div>`).join('');
+  const list=CONTRACTS.filter(c=>conFilter==='all'||c.status===conFilter);
+  const rows=list.map(con=>`<tr onclick="viewContract('${con.id}')">
+    <td><span style="font-weight:500;color:#1a1a2e">${con.id}</span></td>
+    <td>${con.flag} ${con.client}</td><td>${con.type}</td>
+    <td>${con.signed||'—'}</td><td>${con.due||'—'}</td>
+    <td>${con.signatories.join(', ')||'—'}</td>
+    <td><span class="pill p-${con.status}">${con.status==='signed'?'✓ Signed':'⏳ Awaiting'}</span></td>
+    <td>${con.status==='awaiting'?`<button class="btn btn-blue btn-sm" onclick="event.stopPropagation()">📧 Remind</button>`:''}</td>
+  </tr>`).join('');
+  const awaitingCount=CONTRACTS.filter(c=>c.status==='awaiting').length;
+  return `<div class="g2" style="margin-bottom:22px">
+    ${[{l:'Total Contracts',v:CONTRACTS.length,a:'#c9a96e'},{l:'Signed',v:CONTRACTS.filter(c=>c.status==='signed').length,a:'#6b8f71'},{l:'Awaiting Signature',v:awaitingCount,a:'#4a7fa5'}].concat([{l:'This Month',v:CONTRACTS.length,a:'#8a8aaa'}]).map(s=>`<div class="stat-card"><div class="stat-bar" style="background:${s.a}"></div><div class="stat-label">${s.l}</div><div class="stat-val">${s.v}</div></div>`).join('')}
+  </div>
+  <div class="card">
+    <div class="card-head"><div><div class="card-title">Contracts</div><div class="card-sub">Zoho Sign · ${list.length} records</div></div>
+      <div class="tab-bar" style="border:none;margin:0">${tabs}</div></div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr>
+      <th>Contract #</th><th>Client</th><th>Type</th><th>Signed</th><th>Due</th><th>Signatories</th><th>Status</th><th></th>
+    </tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty">No contracts found</td></tr>'}</tbody></table></div>
+  </div>`;
+}
+function setConFilter(s){conFilter=s;render();}
+function viewContract(id){
+  const con=CONTRACTS.find(x=>x.id===id);if(!con)return;
+  openModal(480,`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+      <div><div class="modal-title">${con.id}</div><div class="modal-sub">${con.type}</div></div>
+      <span class="pill p-${con.status}">${con.status==='signed'?'✓ Signed':'⏳ Awaiting'}</span>
+    </div>
+    ${[['Client',`${con.flag} ${con.client}`],['Type',con.type],['Signatories',con.signatories.join(', ')||'None yet'],['Signed Date',con.signed||'Pending'],['Due Date',con.due||'—']].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px"><span style="color:#8a8aaa">${k}</span><span style="font-weight:500">${v}</span></div>`).join('')}
+    <div style="display:flex;gap:10px;margin-top:20px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      ${con.status==='awaiting'?`<button class="btn btn-blue" onclick="closeModal()">📧 Send Reminder</button>`:''}
+      <button class="btn btn-gold" onclick="closeModal()">🖨 Download PDF</button>
+    </div>`);
+}
+function openNewContract(){
+  openModal(540,`
+    <div class="modal-title">New Contract</div><div class="modal-sub">Zoho Sign — Digital Signature</div>
+    <div class="field-row" style="gap:14px;margin-bottom:14px">
+      ${mfield('Client Name','','Family or estate name')}
+      ${mfield('Contract Type','','','select',['Service Agreement','Repatriation Auth','Power of Attorney','Collaboration Agreement'])}
+      ${mfield('Case Reference','','e.g. SER-0847')}
+      ${mfield('Due Date','','','date')}
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="closeModal()">Create & Send</button>
+    </div>`);
+}
+
+// ═══════════════════════════════════════════════════
+// ANALYTICS
+// ═══════════════════════════════════════════════════
+function renderAnalytics(){
+  const months=['Oct','Nov','Dec','Jan','Feb','Mar'];
+  const revBars=[70,90,110,100,130,145];
+  const caseBars=[8,11,14,12,17,19];
+  const barsHTML=(data,color,max)=>data.map((v,i)=>`<div class="bar-wrap">
+    <div style="font-size:10px;color:#8a8aaa;margin-bottom:4px">${Math.round(v*(max/145))}</div>
+    <div class="bar" style="width:32px;height:${Math.round(v*0.9)}px;background:${color};opacity:${0.5+i*0.1}"></div>
+    <div style="font-size:10px;color:#8a8aaa;margin-top:4px">${months[i]}</div>
+  </div>`).join('');
+
+  const byRegion=[['Europe','🌍',38],['Asia','🌏',28],['Americas','🌎',18],['Africa','🌍',12],['Oceania','🌏',4]];
+  const byRel=[['Islamic',32],['Christian',28],['Buddhist',14],['Hindu',12],['Jewish',8],['Other',6]];
+
+  return `<div class="g4" style="margin-bottom:22px">
+    ${[{l:'Total Cases YTD',v:'1,340',d:'↑ 18% vs last year',a:'#c9a96e'},{l:'Revenue YTD',v:'$284K',d:'↑ 12.4%',a:'#6b8f71'},{l:'Avg Case Value',v:'$2,120',d:'Per service',a:'#4a7fa5'},{l:'Countries Served',v:'14',d:'Across 5 continents',a:'#9b59b6'}].map(s=>`<div class="stat-card"><div class="stat-bar" style="background:${s.a}"></div><div class="stat-label">${s.l}</div><div class="stat-val">${s.v}</div><div class="stat-delta">${s.d}</div></div>`).join('')}
+  </div>
+  <div class="g2" style="margin-bottom:22px">
+    <div class="card"><div class="card-head"><div class="card-title">Monthly Revenue</div><span class="badge">📊 Zoho Analytics</span></div>
+      <div style="padding:18px 20px"><div style="display:flex;align-items:flex-end;gap:8px;height:160px;justify-content:center;background:rgba(201,169,110,.04);border-radius:8px;padding:12px 8px 8px">
+        ${barsHTML(revBars,'#c9a96e',290)}
+      </div></div></div>
+    <div class="card"><div class="card-head"><div class="card-title">Monthly Cases</div><span class="badge">📊 Zoho Analytics</span></div>
+      <div style="padding:18px 20px"><div style="display:flex;align-items:flex-end;gap:8px;height:160px;justify-content:center;background:rgba(74,127,165,.04);border-radius:8px;padding:12px 8px 8px">
+        ${barsHTML(caseBars,'#4a7fa5',19)}
+      </div></div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-head"><div class="card-title">Cases by Region</div></div>
+      <div style="padding:16px 20px">
+        ${byRegion.map(([r,f,v])=>`<div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${f} ${r}</span><span style="font-weight:500">${v}%</span></div>
+          <div style="height:6px;background:#f0f0f0;border-radius:3px"><div style="height:6px;background:#c9a96e;border-radius:3px;width:${v}%;transition:width .5s"></div></div>
+        </div>`).join('')}
+      </div></div>
+    <div class="card"><div class="card-head"><div class="card-title">Cases by Religion</div></div>
+      <div style="padding:16px 20px">
+        ${byRel.map(([r,v])=>`<div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${r}</span><span style="font-weight:500">${v}%</span></div>
+          <div style="height:6px;background:#f0f0f0;border-radius:3px"><div style="height:6px;background:#4a7fa5;border-radius:3px;width:${v*3}%;transition:width .5s"></div></div>
+        </div>`).join('')}
+      </div></div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// DATABASE
+// ═══════════════════════════════════════════════════
+function renderDatabase(){
+  const providers=allProviders().filter(p=>{
+    const q=searchQ.toLowerCase();
+    const mQ=!q||p.name.toLowerCase().includes(q)||p.country.toLowerCase().includes(q)||p.city.toLowerCase().includes(q)||p.contact.toLowerCase().includes(q);
+    return mQ&&(filterStatus==='all'||p.status===filterStatus);
+  });
+
+  let html=`<div class="search-bar">
+    <input id="db-search" class="inp" style="flex:1;max-width:400px" placeholder="🔍  Search providers, countries, cities..." value="${searchQ}">
+    ${['all','active','prospect'].map(s=>`<button class="fbtn ${filterStatus===s?'active':''}" onclick="setFilter('${s}')">${s.charAt(0).toUpperCase()+s.slice(1)}</button>`).join('')}
+    <span style="font-size:13px;color:#8a8aaa">${providers.length} providers</span>
+  </div>`;
+
+  if(searchQ||filterStatus!=='all'){
+    html+=`<div class="g-prov">${providers.map(p=>provCardHTML(p)).join('')}</div>`;
+  } else if(!selCont){
+    html+=`<div style="font-size:13px;color:#8a8aaa;margin-bottom:14px">Select a continent to explore providers</div><div class="g-auto">`;
+    Object.entries(DB).forEach(([name,d])=>{
+      const total=d.countries.reduce((a,c)=>a+c.providers.length,0);
+      html+=`<div class="cont-card" onclick="drillCont('${name}')">
+        <div style="font-size:32px;margin-bottom:10px">${d.flag}</div>
+        <div style="font-family:Georgia,serif;font-size:18px;font-weight:500;margin-bottom:4px">${name}</div>
+        <div style="font-size:12px;color:#8a8aaa;margin-bottom:10px">${d.countries.length} countries · ${total} providers</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${d.countries.slice(0,3).map(c=>`<span class="tag">${c.flag} ${c.name}</span>`).join('') + (d.countries.length>3?`<span style="font-size:11px;color:#8a8aaa">+${d.countries.length-3} more</span>`:'')}</div>
+      </div>`;
+    });
+    html+=`</div>`;
+  } else if(!selCountry){
+    html+=bc([{label:'All Continents',fn:'resetCont()'},selCont]);
+    html+=`<div class="g-auto" style="margin-top:16px">`;
+    DB[selCont].countries.forEach(c=>{
+      html+=`<div class="country-card" onclick="drillCountry('${c.name}')">
+        <div style="font-size:28px;margin-bottom:8px">${c.flag}</div>
+        <div style="font-weight:500;font-size:15px">${c.name}</div>
+        <div style="font-size:12px;color:#8a8aaa;margin:4px 0 10px">${c.providers.length} provider${c.providers.length!==1?'s':''}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">${c.providers.map(p=>`<span style="font-size:10px;background:${p.status==='active'?'#edf7ef':'#fff8e8'};color:${p.status==='active'?'#3a7a42':'#9a6b00'};border-radius:4px;padding:2px 6px">${p.name.split(' ').slice(0,2).join(' ')}</span>`).join('')}</div>
+      </div>`;
+    });
+    html+=`</div>`;
+  } else {
+    const country=DB[selCont].countries.find(c=>c.name===selCountry);
+    html+=bc([{label:'All Continents',fn:'resetCont()'},{label:selCont,fn:'resetCountry()'},selCountry]);
+    html+=`<div class="g-prov" style="margin-top:16px">${country.providers.map(p=>provCardHTML({...p,country:selCountry,countryFlag:country.flag})).join('')}</div>`;
+  }
+  return html;
+}
+
+function provCardHTML(p){
+  return `<div class="prov-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+      <div><div style="font-weight:600;font-size:14px">${p.name}</div><div style="font-size:12px;color:#8a8aaa;margin-top:2px">${p.countryFlag||''} ${p.city}${p.country?', '+p.country:''}</div></div>
+      <span class="pill p-${p.status}">● ${p.status.charAt(0).toUpperCase()+p.status.slice(1)}</span>
+    </div>
+    <div style="font-size:12px;margin-bottom:3px">👤 ${p.contact}</div>
+    <div style="font-size:12px;color:#4a7fa5;margin-bottom:3px">✉ ${p.email}</div>
+    <div style="font-size:12px;margin-bottom:10px">📞 ${p.phone}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px">${p.religion.map(r=>`<span class="tag">${r}</span>`).join('')}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;color:#8a8aaa">⭐ ${p.rating}/5.0</span>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="viewProv('${p.id}')">View</button>
+        <button class="btn btn-gold btn-sm" onclick="composeProv('${p.id}')">📧 Campaign</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function bc(items){
+  return '<div class="breadcrumb">'+items.map((item,i)=>(i>0?'<span class="bc-sep">/</span>':'')+(typeof item==='string'?`<span class="bc-cur">${item}</span>`:`<span class="bc-link" onclick="${item.fn}">${item.label}</span>`)).join('')+'</div>';
+}
+
+function afterRender(){
+  const dbSearch=document.getElementById('db-search');
+  if(dbSearch)dbSearch.addEventListener('input',function(){searchQ=this.value;render();});
+}
+function setFilter(s){filterStatus=s;render();}
+function drillCont(n){selCont=n;selCountry=null;render();}
+function drillCountry(n){selCountry=n;render();}
+function resetCont(){selCont=null;selCountry=null;render();}
+function resetCountry(){selCountry=null;render();}
+
+function viewProv(id){
+  const p=allProviders().find(x=>x.id===id);if(!p)return;
+  openModal(480,`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+      <div><div class="modal-title">${p.name}</div><div style="font-size:12px;color:#8a8aaa">${p.countryFlag||''} ${p.city}, ${p.country}</div></div>
+      <span class="pill p-${p.status}">● ${p.status}</span>
+    </div>
+    ${[['Contact',p.contact],['Email',`<span style="color:#4a7fa5">${p.email}</span>`],['Phone',p.phone],['Religion Coverage',p.religion.join(', ')],['Rating','⭐ '+p.rating+'/5.0']].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px"><span style="color:#8a8aaa">${k}</span><span style="font-weight:500;text-align:right;max-width:60%">${v}</span></div>`).join('')}
+    <div style="display:flex;gap:10px;margin-top:20px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      <button class="btn btn-gold" onclick="composeProv('${p.id}');closeModal()">📧 Send Campaign</button>
+    </div>`);
+}
+function composeProv(id){
+  const p=allProviders().find(x=>x.id===id);
+  navigate('campaigns');
+  setTimeout(()=>openCompose(p),60);
+}
+
+// ═══════════════════════════════════════════════════
+// CAMPAIGNS
+// ═══════════════════════════════════════════════════
+function renderCampaigns(){
+  const counts={sent:campaigns.filter(c=>c.status==='sent'||c.status==='replied').length,scheduled:campaigns.filter(c=>c.status==='scheduled').length,opened:campaigns.filter(c=>c.opened).length,replied:campaigns.filter(c=>c.replied).length};
+  const stats=`<div class="g4" style="margin-bottom:22px">${[{l:'Total Sent',v:counts.sent,a:'#c9a96e'},{l:'Scheduled',v:counts.scheduled,a:'#4a7fa5'},{l:'Opened',v:counts.opened,a:'#6b8f71'},{l:'Replied',v:counts.replied,a:'#9b59b6'}].map(s=>`<div class="stat-card"><div class="stat-bar" style="background:${s.a}"></div><div class="stat-label">${s.l}</div><div class="stat-val">${s.v}</div></div>`).join('')}</div>`;
+  const tabs=['all','sent','scheduled','replied'].map(s=>`<div class="tab ${campFilter===s?'active':''}" onclick="setCampFilter('${s}')">${s.charAt(0).toUpperCase()+s.slice(1)}</div>`).join('');
+  const list=campaigns.filter(c=>campFilter==='all'||c.status===campFilter);
+  const tc={initial:'#4a7fa5',followup:'#9a6b00',reminder:'#c06b6b'};
+  const rows=list.map((c,i)=>`<div class="camp-row">
+    <span style="font-size:18px">${c.flag}</span>
+    <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500">${c.provider}</div><div style="font-size:11px;color:#8a8aaa">${c.contact} · ${c.email}</div></div>
+    <span style="font-size:11px;font-weight:500;color:${tc[c.type]};background:rgba(0,0,0,.04);border-radius:4px;padding:2px 8px">${c.type}</span>
+    <span style="font-size:11px;color:#8a8aaa;white-space:nowrap">${c.date}</span>
+    <span class="pill p-${c.replied?'replied':c.status}">${c.replied?'✓ Replied':c.status==='scheduled'?'📅 Scheduled':c.opened?'👁 Opened':'Sent'}</span>
+    ${!c.replied&&c.status==='sent'?`<button class="btn btn-ghost btn-sm" onclick="schedFollowup('${c.id}')">+ Follow-up</button>`:''}
+  </div>`).join('');
+  return `${stats}<div class="card">
+    <div class="card-head"><div><div class="card-title">Campaign History</div><div class="card-sub">All outreach emails</div></div>
+      <div class="tab-bar" style="border:none;margin:0">${tabs}</div></div>
+    <div>${rows||'<div class="empty">No campaigns found</div>'}</div>
+  </div>`;
+}
+function setCampFilter(s){campFilter=s;render();}
+function schedFollowup(id){
+  const c=campaigns.find(x=>x.id===id);if(!c)return;
+  const d=new Date();d.setDate(d.getDate()+7);
+  campaigns.unshift({id:'c'+Date.now(),provider:c.provider,country:c.country,flag:c.flag,contact:c.contact,email:c.email,type:'followup',status:'scheduled',date:d.toISOString().split('T')[0],opened:false,replied:false});
+  render();
+}
+function openCompose(prov){
+  const opts=Object.entries(DB).map(([cont,cd])=>`<optgroup label="${cd.flag} ${cont}">${cd.countries.flatMap(c=>c.providers.map(p=>`<option value="${p.id}" ${prov&&p.id===prov.id?'selected':''}>${c.flag} ${p.name} — ${c.name}</option>`)).join('')}</optgroup>`).join('');
+  openModal(620,`
+    <div class="modal-title">Compose Campaign Email</div>
+    <div class="modal-sub">Select a provider and template</div>
+    <label class="label">Provider</label>
+    <select id="cp-prov" class="inp" style="margin-bottom:14px"><option value="">— Select provider —</option>${opts}</select>
+    <label class="label">Template</label>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      ${Object.entries(EMAIL_TEMPLATES).map(([k,t])=>`<button class="fbtn ${k==='initial'?'active':''}" id="tb-${k}" onclick="swTpl('${k}')">${t.label}</button>`).join('')}
+    </div>
+    <div id="cp-prev" style="background:#faf9f7;border:1px solid #c8c8d8;border-radius:8px;padding:14px;margin-bottom:14px;display:${prov?'block':'none'}">
+      <div style="font-size:11px;color:#8a8aaa;margin-bottom:4px">Subject</div>
+      <div id="cp-subj" style="font-size:13px;font-weight:500;padding:6px 10px;background:#fff;border:1px solid #c8c8d8;border-radius:5px;margin-bottom:10px"></div>
+      <div style="font-size:11px;color:#8a8aaa;margin-bottom:4px">Body</div>
+      <pre id="cp-body" style="font-size:12px;color:#2d2d44;line-height:1.7;white-space:pre-wrap;font-family:inherit;max-height:180px;overflow-y:auto;padding:10px;background:#fff;border:1px solid #c8c8d8;border-radius:5px"></pre>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-ghost" onclick="schedCamp()">Schedule (+3 days)</button>
+      <button class="btn btn-gold" onclick="sendCamp()">Send Now</button>
+    </div>`);
+  window._cs={tpl:'initial',prov:prov};
+  if(prov)updateCP();
+  document.getElementById('cp-prov').addEventListener('change',function(){
+    window._cs.prov=allProviders().find(x=>x.id===this.value);updateCP();
+  });
+}
+function updateCP(){
+  const p=window._cs.prov,t=window._cs.tpl;
+  const pv=document.getElementById('cp-prev');
+  if(!p){pv.style.display='none';return;}
+  pv.style.display='block';
+  const fill=s=>s.replace(/{{contact}}/g,p.contact).replace(/{{company}}/g,p.name).replace(/{{city}}/g,p.city);
+  document.getElementById('cp-subj').textContent=fill(EMAIL_TEMPLATES[t].subject);
+  document.getElementById('cp-body').textContent=fill(EMAIL_TEMPLATES[t].body);
+}
+window.swTpl=function(k){
+  window._cs.tpl=k;
+  document.querySelectorAll('[id^="tb-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tb-'+k)?.classList.add('active');
+  updateCP();
+};
+window.sendCamp=function(){
+  const p=window._cs.prov;if(!p)return alert('Select a provider first.');
+  campaigns.unshift({id:'c'+Date.now(),provider:p.name,country:p.country||'',flag:p.countryFlag||'🌍',contact:p.contact,email:p.email,type:window._cs.tpl,status:'sent',date:new Date().toISOString().split('T')[0],opened:false,replied:false});
+  closeModal();render();
+};
+window.schedCamp=function(){
+  const p=window._cs.prov;if(!p)return alert('Select a provider first.');
+  const d=new Date();d.setDate(d.getDate()+3);
+  campaigns.unshift({id:'c'+Date.now(),provider:p.name,country:p.country||'',flag:p.countryFlag||'🌍',contact:p.contact,email:p.email,type:window._cs.tpl,status:'scheduled',date:d.toISOString().split('T')[0],opened:false,replied:false});
+  closeModal();render();
+};
+
+// ═══════════════════════════════════════════════════
+// REMINDERS
+// ═══════════════════════════════════════════════════
+function renderReminders(){
+  const pending=campaigns.filter(c=>c.status==='sent'&&!c.replied);
+  const scheduled=campaigns.filter(c=>c.status==='scheduled');
+  const replied=campaigns.filter(c=>c.replied);
+  const timeline=[...campaigns].sort((a,b)=>a.date>b.date?-1:1).slice(0,6);
+  function rr(c,btn){return`<div class="rem-row"><span style="font-size:16px">${c.flag}</span><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500">${c.provider}</div><div style="font-size:11px;color:#8a8aaa">${c.contact} · ${c.date}</div></div>${btn}</div>`;}
+  const tl=timeline.map((c,i)=>`<div style="display:flex;gap:12px;margin-bottom:14px">
+    <div style="display:flex;flex-direction:column;align-items:center;width:18px">
+      <div class="tl-dot" style="background:${c.replied?'#6b8f71':c.status==='scheduled'?'#4a7fa5':'#c9a96e'}"></div>
+      ${i<timeline.length-1?'<div style="width:1px;height:20px;background:rgba(0,0,0,.08);margin-top:4px"></div>':''}
+    </div>
+    <div style="flex:1"><div style="font-size:13px;font-weight:500">${c.provider}</div>
+    <div style="font-size:11px;color:#8a8aaa">${c.flag} ${c.country} · ${c.type} · ${c.date}</div></div>
+    <span class="pill p-${c.replied?'replied':c.status}">${c.replied?'Replied':c.status==='scheduled'?'Scheduled':'Sent'}</span>
+  </div>`).join('');
+  return `<div class="g2">
+    <div class="card"><div class="card-head"><div><div class="card-title">⏳ Pending Follow-ups</div></div><span style="font-size:12px;color:#c06b6b;font-weight:500">${pending.length} pending</span></div>
+      <div>${pending.map(c=>rr(c,`<button class="btn btn-gold btn-sm" onclick="schedFollowup('${c.id}')">Schedule Follow-up</button>`)).join('')||'<div class="empty">All caught up! ✓</div>'}</div></div>
+    <div class="card"><div class="card-head"><div><div class="card-title">📅 Scheduled</div></div><span style="font-size:12px;color:#4a7fa5;font-weight:500">${scheduled.length} queued</span></div>
+      <div>${scheduled.map(c=>rr(c,`<button class="btn btn-ghost btn-sm" onclick="sendNow('${c.id}')">Send Now</button>`)).join('')||'<div class="empty">No scheduled emails</div>'}</div></div>
+    <div class="card"><div class="card-head"><div class="card-title">✅ Replied</div></div>
+      <div>${replied.map(c=>rr(c,`<button class="btn btn-gold btn-sm">Onboard</button>`)).join('')||'<div class="empty">No replies yet</div>'}</div></div>
+    <div class="card"><div class="card-head"><div class="card-title">📆 Outreach Timeline</div></div>
+      <div style="padding:16px 18px">${tl}</div></div>
+  </div>`;
+}
+function sendNow(id){campaigns=campaigns.map(c=>c.id===id?{...c,status:'sent'}:c);render();}
+
+// ═══════════════════════════════════════════════════
+// TEMPLATES
+// ═══════════════════════════════════════════════════
+function renderTemplates(){
+  const cards=[
+    {icon:'📋',title:'Family Requirement Form',desc:'Deceased data, service preferences, and company authorization',btn:`<button class="btn btn-gold btn-sm" onclick="openFamilyModal()">Open Template</button>`},
+    {icon:'✍️',title:'Collaboration Agreement',desc:'Partnership terms and revenue sharing framework',btn:`<span style="font-size:12px;color:#8a8aaa;font-style:italic">Coming soon</span>`},
+    {icon:'📄',title:'Repatriation Checklist',desc:'Documentation required for international body transfer',btn:`<span style="font-size:12px;color:#8a8aaa;font-style:italic">Coming soon</span>`},
+  ].map(t=>`<div class="prov-card" style="cursor:pointer">
+    <div style="font-size:32px;margin-bottom:12px">${t.icon}</div>
+    <div style="font-family:Georgia,serif;font-size:15px;font-weight:500;margin-bottom:6px">${t.title}</div>
+    <div style="font-size:12px;color:#8a8aaa;line-height:1.6;margin-bottom:16px">${t.desc}</div>${t.btn}</div>`).join('');
+  const tplTabs=Object.entries(EMAIL_TEMPLATES).map(([k,t])=>`<div class="tab ${k==='initial'?'active':''}" id="ptab-${k}" onclick="swPrevTab('${k}')">${t.label}</div>`).join('');
+  return `<div class="g3" style="margin-bottom:22px">${cards}</div>
+  <div class="card"><div class="card-head"><div class="card-title">Email Campaign Templates</div></div>
+    <div style="padding:16px 20px">
+      <div class="tab-bar">${tplTabs}</div>
+      <div style="font-size:11px;color:#8a8aaa;margin-bottom:4px">Subject</div>
+      <div id="ptpl-subj" style="font-size:13px;font-weight:500;padding:8px 12px;background:#fff;border:1px solid #c8c8d8;border-radius:6px;margin-bottom:10px">${EMAIL_TEMPLATES.initial.subject}</div>
+      <div style="font-size:11px;color:#8a8aaa;margin-bottom:4px">Body</div>
+      <pre id="ptpl-body" class="tpl-body">${EMAIL_TEMPLATES.initial.body}</pre>
+    </div>
+  </div>`;
+}
+window.swPrevTab=function(k){
+  document.querySelectorAll('[id^="ptab-"]').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ptab-'+k)?.classList.add('active');
+  document.getElementById('ptpl-subj').textContent=EMAIL_TEMPLATES[k].subject;
+  document.getElementById('ptpl-body').textContent=EMAIL_TEMPLATES[k].body;
+};
+
+function openFamilyModal(){
+  famStep=0;
+  famForm={decFirst:'',decLast:'',decDOB:'',decDOD:'',decNat:'',decRel:'',decPassport:'',decCause:'',decAddr:'',decHosp:'',famName:'',famRel:'',famPhone:'',famEmail:'',famNat:'',famPassport:'',svcType:'Burial',svcDate:'',svcDest:'',authOk:false};
+  renderFamModal();
+}
+function renderFamModal(){
+  const steps=['Deceased','Family','Service','Authorization'].map((s,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer" onclick="goFStep(${i})">
+    <div class="step-dot" style="background:${famStep===i?'#c9a96e':famStep>i?'#6b8f71':'#e8e8e8'};color:${famStep>=i?'#fff':'#8a8aaa'}">${i+1}</div>
+    <div style="font-size:10px;text-align:center;color:${famStep===i?'#a07840':'#8a8aaa'};font-weight:${famStep===i?500:400}">${s}</div>
+  </div>`).join('');
+  let body='';
+  if(famStep===0) body=`<div class="field-row" style="gap:12px">
+    ${ff('First Name','decFirst',famForm.decFirst,'First name')} ${ff('Last Name','decLast',famForm.decLast,'Last name')}
+    ${ff('Date of Birth','decDOB',famForm.decDOB,'','date')} ${ff('Date of Death','decDOD',famForm.decDOD,'','date')}
+    ${ff('Nationality','decNat',famForm.decNat,'e.g. Egyptian')} ${ff('Passport / ID No.','decPassport',famForm.decPassport,'Document no.')}
+    <div style="grid-column:1/-1"><label class="label">Religion</label>
+      <select class="inp" onchange="famForm.decRel=this.value">${['','Islamic','Catholic','Protestant','Orthodox','Jewish','Hindu','Buddhist','Sikh','Non-religious','Other'].map(o=>`<option ${famForm.decRel===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    <div style="grid-column:1/-1">${ff('Last Known Address','decAddr',famForm.decAddr,'Full address')}</div>
+    <div style="grid-column:1/-1">${ff('Hospital / Location of Death','decHosp',famForm.decHosp,'Hospital or location')}</div>
+    <div style="grid-column:1/-1">${ff('Cause of Death','decCause',famForm.decCause,'As per death certificate')}</div>
+  </div>`;
+  else if(famStep===1) body=`<div class="field-row" style="gap:12px">
+    ${ff('Full Name','famName',famForm.famName,'Contact person')} ${ff('Relationship','famRel',famForm.famRel,'e.g. Son, Spouse')}
+    ${ff('Phone','famPhone',famForm.famPhone,'+20 10 xxxx')} ${ff('Email','famEmail',famForm.famEmail,'email@example.com')}
+    ${ff('Nationality','famNat',famForm.famNat,'e.g. Egyptian')} ${ff('Passport / ID No.','famPassport',famForm.famPassport,'Document no.')}
+  </div>`;
+  else if(famStep===2) body=`<div class="field-row" style="gap:12px">
+    <div><label class="label">Service Type</label><select class="inp" onchange="famForm.svcType=this.value">${['Burial','Cremation','Repatriation','Memorial Only','Green Burial'].map(o=>`<option ${famForm.svcType===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    ${ff('Preferred Date','svcDate',famForm.svcDate,'','date')}
+    <div style="grid-column:1/-1">${ff('Destination Country / City','svcDest',famForm.svcDest,'Where will the service take place?')}</div>
+  </div>`;
+  else body=`<div class="auth-box">
+    <div style="font-family:Georgia,serif;font-size:15px;font-weight:500;margin-bottom:10px">Authorization & Power of Attorney</div>
+    <p>I, <strong>${famForm.famName||'[Contact Name]'}</strong>, holding ${famForm.famNat||'[Nationality]'} nationality and passport/ID <strong>${famForm.famPassport||'[Doc No.]'}</strong>, acting as <strong>${famForm.famRel||'[Relationship]'}</strong> of the deceased <strong>${famForm.decFirst||'[First]'} ${famForm.decLast||'[Last]'}</strong>, hereby authorize <strong>Serenitas International Funeral Services</strong> to act on my behalf in all matters relating to the funeral arrangement, documentation, and — where applicable — international repatriation of the remains.</p>
+    <p style="margin-top:10px">This authorization includes: liaising with authorities & embassies, obtaining death certificates, coordinating with local providers, managing transportation and preparation of remains, and receiving/disbursing funds for service costs.</p>
+    <p style="margin-top:10px">Service: <strong>${famForm.svcType}</strong>${famForm.svcDest?', in '+famForm.svcDest:''}${famForm.svcDate?', on '+famForm.svcDate:''}.</p>
+    <p style="margin-top:14px;color:#8a8aaa;font-size:12px">Date: ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</p>
+  </div>
+  <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px">
+    <input type="checkbox" id="auth-chk" ${famForm.authOk?'checked':''} onchange="famForm.authOk=this.checked" style="margin-top:2px;width:16px;height:16px;accent-color:#c9a96e;flex-shrink:0">
+    <span>I confirm I have read and agree to authorize Serenitas International Funeral Services on behalf of the family.</span>
+  </label>`;
+
+  openModal(600,`
+    <div class="modal-title">Family Requirement Form</div>
+    <div class="modal-sub">Complete all sections to create the family file</div>
+    <div style="display:flex;gap:0;margin-bottom:20px;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:12px">${steps}</div>
+    <div id="fam-body">${body}</div>
+    <div style="display:flex;justify-content:space-between;margin-top:20px">
+      <button class="btn btn-ghost" onclick="${famStep>0?'goFStep(famStep-1)':'closeModal()'}">
+        ${famStep>0?'← Back':'Cancel'}</button>
+      <button class="btn btn-gold" onclick="${famStep<3?'goFStep(famStep+1)':'submitFam()'}">
+        ${famStep<3?'Next →':'✅ Create Family File'}</button>
+    </div>`);
+}
+window.goFStep=function(i){famStep=i;renderFamModal();};
+window.submitFam=function(){
+  if(!famForm.authOk){alert('Please accept the authorization to proceed.');return;}
+  closeModal();
+  setTimeout(()=>openModal(460,`<div style="text-align:center;padding:30px 0">
+    <div style="font-size:52px;margin-bottom:14px">📋</div>
+    <div class="modal-title" style="text-align:center;margin-bottom:8px">Family File Created</div>
+    <div style="font-size:13px;color:#8a8aaa;margin-bottom:22px">Saved and ready for processing.</div>
+    <button class="btn btn-gold" onclick="closeModal()">Close</button>
+  </div>`),100);
+};
+
+// ═══════════════════════════════════════════════════
+// SUPPORT
+// ═══════════════════════════════════════════════════
+function renderSupport(){
+  const tabs=['all','open','in-progress','resolved'].map(s=>`<div class="tab ${tktFilter===s?'active':''}" onclick="setTktFilter('${s}')">${s==='all'?'All':s==='in-progress'?'In Progress':s.charAt(0).toUpperCase()+s.slice(1)}</div>`).join('');
+  const pColor={urgent:'#c04040',high:'#9a6b00',medium:'#4a7fa5',low:'#8a8aaa'};
+  const list=SUPPORT_TICKETS.filter(t=>tktFilter==='all'||t.status===tktFilter);
+  const rows=list.map(t=>`<tr>
+    <td><span style="font-weight:500">${t.id}</span></td>
+    <td>${t.flag} ${t.family}</td>
+    <td style="font-size:12px">${t.subject}</td>
+    <td><span class="pill" style="background:${pColor[t.priority]}22;color:${pColor[t.priority]}">${t.priority}</span></td>
+    <td><span class="pill" style="${t.status==='resolved'?'background:#edf7ef;color:#3a7a42':t.status==='open'?'background:#fef0f0;color:#c04040':'background:#e8f0ff;color:#3a5aa8'}">${t.status}</span></td>
+    <td>${t.date}</td>
+    <td>${t.status!=='resolved'?`<button class="btn btn-ghost btn-sm">Reply</button>`:''}</td>
+  </tr>`).join('');
+  return `<div class="g4" style="margin-bottom:22px">
+    ${[{l:'Open',v:SUPPORT_TICKETS.filter(t=>t.status==='open').length,a:'#c06b6b'},{l:'In Progress',v:SUPPORT_TICKETS.filter(t=>t.status==='in-progress').length,a:'#4a7fa5'},{l:'Resolved',v:SUPPORT_TICKETS.filter(t=>t.status==='resolved').length,a:'#6b8f71'},{l:'Total',v:SUPPORT_TICKETS.length,a:'#c9a96e'}].map(s=>`<div class="stat-card"><div class="stat-bar" style="background:${s.a}"></div><div class="stat-label">${s.l}</div><div class="stat-val">${s.v}</div></div>`).join('')}
+  </div>
+  <div class="card"><div class="card-head"><div><div class="card-title">Bereavement Support Tickets</div><div class="card-sub">Zoho Desk</div></div>
+    <div class="tab-bar" style="border:none;margin:0">${tabs}</div></div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr>
+      <th>#</th><th>Family</th><th>Subject</th><th>Priority</th><th>Status</th><th>Date</th><th></th>
+    </tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">No tickets found</td></tr>'}</tbody></table></div>
+  </div>`;
+}
+function setTktFilter(s){tktFilter=s;render();}
+
+// ─── MODAL HELPERS ───
+function openModal(w,html){
+  document.getElementById('modal-box').style.maxWidth=w+'px';
+  document.getElementById('modal-content').innerHTML=html;
+  document.getElementById('modal-overlay').style.display='flex';
+}
+function closeModal(){document.getElementById('modal-overlay').style.display='none';}
+
+function mfield(label,key,placeholder,type,opts){
+  if(type==='select') return `<div><label class="label">${label}</label><select class="inp">${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`;
+  return `<div><label class="label">${label}</label><input type="${type||'text'}" class="inp" placeholder="${placeholder}"></div>`;
+}
+function ff(label,key,val,placeholder='',type='text'){
+  return `<div><label class="label">${label}</label><input type="${type}" class="inp" value="${val}" placeholder="${placeholder}" onchange="famForm['${key}']=this.value"></div>`;
+}
+
+// ─── BOOT ───
+render();
+</script>
+</body>
+</html>
